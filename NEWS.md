@@ -3,6 +3,8 @@
 - Fixed estimate in denominator for esttype = 'RATIO' when the rowvar or colvar is from 
   the tree table (e.g. SPCD).
 - Added modGBp2veg to generate estimates for FIA understory vegetation.
+- Fixed units reported for biomass and carbon variables in the tree and ratio estimators (e.g., modGBratio, modGBtree, modMAratio, modMAtree). Estimates were already converted from pounds
+  to tons, but the units in the output ('raw' list and titles) said 'pounds'.
 
 
 
