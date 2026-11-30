@@ -145,8 +145,14 @@ check.tree <-
     tsumuniqueid <- treedata$tsumuniqueid
   }
 
+  ## Units of the estimation variable. Weight variables are stored in pounds,
+  ## but datSumTree() converts them to tons (metric tons if metric = TRUE).
   unitcol <- ifelse (metric, "METRICUNITS", "UNITS")
+  vars2convert <- ref_units$VARIABLE[which(ref_units$kg2tons == "Y")]
   estunitsn <- ref_units[ref_units$VARIABLE == estvarn, unitcol]
+  if (estvarn %in% vars2convert) {
+    estunitsn <- ifelse (metric, "metric tons", "tons")
+  }
   
   
   ## Set as data.table with key as tsumuniqueid
@@ -297,6 +303,9 @@ check.tree <-
     
     unitcol <- ifelse (metric, "METRICUNITS", "UNITS")
     estunitsd <- ref_units[ref_units$VARIABLE == estvard, unitcol]
+    if (estvard %in% vars2convert) {
+      estunitsd <- ifelse (metric, "metric tons", "tons")
+    }
   }
   
   ## change key to tuniqueid, to merge with pltassgnx in estimation
